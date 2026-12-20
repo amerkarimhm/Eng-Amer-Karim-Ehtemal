@@ -149,8 +149,8 @@ a:hover{text-decoration:underline}
 }
 @media(max-width:520px){
   .eh-fields{grid-template-columns:1fr}
-  .eh-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
-  .eh-tab{white-space:nowrap}
+  .eh-tabs{flex-wrap:wrap;overflow:visible;gap:6px}
+  .eh-tab{white-space:nowrap;font-size:.82rem;padding:7px 12px;flex:0 0 auto}
   .eh-big{white-space:normal;word-break:break-all}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -403,6 +403,11 @@ a:hover{text-decoration:underline}
     if(cfg.f > 1){ $("eh-lb").textContent = cfg.lb; $("eh-b").placeholder = cfg.ph[1]; }
     if(cfg.f > 2){ $("eh-lc").textContent = cfg.lc; $("eh-c").placeholder = cfg.ph[2]; }
     $("eh-err").textContent = "";
+    var active = document.querySelector('.eh-tab[aria-selected="true"]');
+    var strip = active && active.parentNode;
+    if(strip && strip.scrollWidth > strip.clientWidth + 2){
+      strip.scrollLeft = Math.max(0, active.offsetLeft - 8);
+    }
     run(true);
   }
 
