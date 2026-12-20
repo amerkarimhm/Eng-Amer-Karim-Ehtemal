@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احتمال — حاسبة التوافيق والتباديل والاحتمالات | Eng Amer Karim · AK125</title>
+<meta name="description" content="حاسبة احتمالات: المضروب n! والتوافيق nCr والتباديل nPr، واحتمال النجاح في محاولات، وحدثين مستقلين، وجدول احتمالات مجموع حجرين نرد بخطوات حل.">
+<meta name="author" content="Eng Amer Karim">
+<meta name="theme-color" content="#0d0f1f">
+<link rel="canonical" href="https://amerkarimhm.github.io/Eng-Amer-Karim-Ehtemal/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Eng Amer Karim",
+  "identifier": "AK125",
+  "url": "https://eng-amer-karim.vercel.app/",
+  "sameAs": [
+    "https://github.com/amerkarimhm",
+    "https://www.youtube.com/@Elfolazy",
+    "https://www.instagram.com/amer_karim181",
+    "https://cv-amer.vercel.app"
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0d0f1f; --panel:#151a33; --panel2:#1a2040; --line:#2a3260;
+  --ink:#e9ecfa; --muted:#98a0c8; --cyan:#57d6f5; --violet:#b39dff; --amber:#ffcf6b; --rose:#ff8ba7;
+  --r:16px;
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--ink);line-height:1.75;
+  font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(1000px 560px at 76% -8%, #22285a 0%, transparent 62%),
+    radial-gradient(760px 460px at 6% 6%, #1b1b3f 0%, transparent 60%),
+    var(--bg);
+  -webkit-text-size-adjust:100%;
+}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1100px,92vw);margin-inline:auto}
+.eh-ltr{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+
+/* header */
+.eh-head{position:sticky;top:0;z-index:40;background:rgba(13,15,31,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.eh-head .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.eh-brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.eh-brand .dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.eh-brand .en{direction:ltr;unicode-bidi:isolate;font-size:.95rem}
+.eh-nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.eh-nav a{color:var(--muted);font-size:.9rem;padding:6px 10px;border-radius:10px}
+.eh-nav a:hover{color:var(--ink);background:#1d2448;text-decoration:none}
+.eh-snd{border:1px solid var(--line);background:#161c38;color:var(--muted);border-radius:10px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.eh-snd[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#0a1020}
+
+/* hero */
+.eh-hero{border-bottom:1px solid var(--line);overflow:hidden}
+.eh-hero .wrap{position:relative;z-index:2;padding:32px 0 6px;text-align:center}
+.eh-kick{display:inline-block;font-size:.78rem;letter-spacing:2px;color:var(--violet);border:1px solid #3a3670;background:#191a3a;padding:4px 12px;border-radius:999px}
+.eh-hero h1{font-size:clamp(2.3rem,6.6vw,3.8rem);margin:.2em 0 .1em;letter-spacing:-1px}
+.eh-hero h1 em{font-style:normal;color:var(--cyan)}
+.eh-hero p{color:var(--muted);max-width:64ch;margin:0 auto}
+.eh-scene{display:block;width:100%;height:auto;max-height:300px}
+
+.eh-hero{position:relative}
+.eh-mesh{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;max-width:330px;margin:14px auto 6px}
+.eh-mesh span{aspect-ratio:1/1;border-radius:8px;display:grid;place-items:center;font-size:.8rem;color:#7d86b8;background:#141a38;border:1px solid #232a54;direction:ltr;font-variant-numeric:tabular-nums;animation:ehpulse 5s ease-in-out infinite}
+@keyframes ehpulse{0%,100%{background:#141a38;color:#7d86b8;border-color:#232a54}45%{background:#1e3a5f;color:#dff6ff;border-color:#57d6f5}}
+.eh-herometa{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px;color:var(--muted);font-size:.82rem}
+.eh-herometa b{color:var(--cyan);direction:ltr;unicode-bidi:isolate}
+
+/* sections */
+.eh-sec{padding:38px 0}
+.eh-sec h2{font-size:clamp(1.35rem,3.2vw,1.9rem);margin:0 0 6px}
+.eh-lead{color:var(--muted);margin:0 0 18px;max-width:72ch}
+
+/* tabs */
+.eh-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.eh-tab{border:1px solid var(--line);background:#151b38;color:var(--muted);border-radius:999px;padding:8px 15px;font:inherit;font-size:.88rem;cursor:pointer}
+.eh-tab[aria-selected="true"]{background:var(--cyan);border-color:var(--cyan);color:#08131f;font-weight:700}
+
+/* calculator */
+.eh-grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.1fr);gap:18px;align-items:start}
+.eh-card{background:linear-gradient(180deg,#171d3a,#131834);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.eh-q{margin:0 0 12px;font-size:1.02rem}
+.eh-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.eh-field label{display:block;font-size:.83rem;color:var(--muted);margin-bottom:5px}
+.eh-field.hide{display:none}
+.eh-in{width:100%;background:#0e1228;color:var(--ink);border:1px solid #313a6e;border-radius:10px;padding:11px 12px;font:inherit;font-size:1.05rem;direction:ltr;unicode-bidi:isolate;text-align:center;font-variant-numeric:tabular-nums}
+.eh-in:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.eh-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.eh-btn{border:0;border-radius:12px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--cyan);color:#08131f}
+.eh-btn.ghost{background:#1a2144;color:var(--ink);border:1px solid var(--line)}
+.eh-err{min-height:1.3em;color:var(--rose);font-size:.88rem;margin-top:10px}
+
+/* result */
+.eh-out{background:radial-gradient(460px 200px at 72% 0%,#243066 0%,transparent 72%),linear-gradient(180deg,#181f40,#121733);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-height:250px}
+.eh-out .cap{color:var(--muted);font-size:.82rem;letter-spacing:1px}
+.eh-big{font-size:clamp(1.7rem,5.2vw,2.6rem);font-weight:700;color:var(--cyan);direction:ltr;unicode-bidi:isolate;text-align:right;margin:4px 0 2px;font-variant-numeric:tabular-nums;overflow-x:auto;white-space:nowrap}
+.eh-sub{color:var(--muted);font-size:.9rem}
+.eh-bar{height:10px;border-radius:99px;background:#0e1228;border:1px solid #2a3260;margin:12px 0 4px;overflow:hidden}
+.eh-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .5s ease}
+.eh-barlab{display:flex;justify-content:space-between;color:var(--muted);font-size:.76rem;direction:ltr}
+.eh-steps{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.eh-steps li{background:#101534;border:1px solid #262e5c;border-radius:10px;padding:8px 12px;font-size:.9rem}
+.eh-steps .m{direction:ltr;unicode-bidi:isolate;display:inline-block;margin-inline-start:5px;font-variant-numeric:tabular-nums;color:var(--amber)}
+
+/* dice table */
+.eh-dice{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:420px}
+.eh-cell{aspect-ratio:1/1;display:grid;place-items:center;background:#121834;border:1px solid #262e5c;border-radius:10px;color:var(--muted);font-size:.9rem;cursor:pointer;font-variant-numeric:tabular-nums;direction:ltr}
+.eh-cell:hover{border-color:var(--cyan);color:var(--ink)}
+.eh-cell.hi{background:#1d3a5c;border-color:var(--cyan);color:#fff;font-weight:700}
+.eh-dicewrap{display:grid;grid-template-columns:minmax(220px,420px) 1fr;gap:20px;align-items:start}
+.eh-list{display:grid;gap:6px}
+.eh-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:.88rem;color:var(--muted)}
+.eh-row b{color:var(--ink);font-weight:600}
+.eh-row .track{height:8px;background:#101534;border:1px solid #262e5c;border-radius:99px;overflow:hidden}
+.eh-row .track i{display:block;height:100%;background:var(--violet);opacity:.85}
+.eh-row .pc{color:var(--cyan);font-variant-numeric:tabular-nums;direction:ltr}
+
+/* formulas */
+.eh-forms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.eh-form{background:#151b38;border:1px solid var(--line);border-radius:14px;padding:14px}
+.eh-form h3{margin:0 0 4px;font-size:.98rem}
+.eh-form code{display:block;background:#0e1228;border:1px solid #262e5c;border-radius:8px;padding:8px 10px;margin-top:6px;direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;color:var(--cyan);overflow-x:auto}
+.eh-form p{margin:6px 0 0;color:var(--muted);font-size:.86rem}
+
+/* faq */
+.eh-faq details{background:#151b38;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.eh-faq summary{cursor:pointer;font-weight:600}
+.eh-faq p{margin:8px 0 0;color:var(--muted);font-size:.92rem}
+
+/* footer */
+.eh-foot{border-top:1px solid var(--line);background:#0a0d1c;padding:26px 0;margin-top:18px}
+.eh-foot .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.eh-foot .name{font-weight:700}
+.eh-foot .name .en{direction:ltr;unicode-bidi:isolate;color:var(--cyan)}
+.eh-links{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem}
+
+@media(max-width:880px){
+  .eh-grid,.eh-dicewrap{grid-template-columns:1fr}
+  .eh-forms{grid-template-columns:1fr}
+  .eh-nav{order:3;width:100%;margin-inline-start:0;overflow-x:auto;flex-wrap:nowrap}
+  .eh-nav a{white-space:nowrap}
+}
+@media(max-width:520px){
+  .eh-fields{grid-template-columns:1fr}
+  .eh-tabs{flex-wrap:wrap;overflow:visible;gap:6px}
+  .eh-tab{white-space:nowrap;font-size:.82rem;padding:7px 12px;flex:0 0 auto}
+  .eh-big{white-space:normal;word-break:break-all}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="eh-head">
+  <div class="wrap">
+    <div class="eh-brand"><span class="dot"></span><span>Eng Amer Karim</span><span class="en">· AK125</span></div>
+    <nav class="eh-nav" aria-label="أقسام الصفحة">
+      <a href="#calc">الحاسبة</a>
+      <a href="#dice">جدول النرد</a>
+      <a href="#forms">القوانين</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <button class="eh-snd" id="eh-snd" aria-pressed="false" type="button">🔈 الصوت مقفول</button>
+  </div>
+</header>
+
+<section class="eh-hero">
+  <div class="wrap">
+    <span class="eh-kick">حاسبة احتمالات</span>
+    <h1>الاحتمال <em>بالأرقام</em></h1>
+    <p>المضروب والتوافيق والتباديل، واحتمال النجاح في محاولات، وحدثين مستقلين، ومجموع حجرين نرد — كل حالة بقانونها وخطوات الحل.</p>
+    <div class="eh-mesh" id="eh-mesh" aria-hidden="true"></div>
+    <div class="eh-herometa">
+      <span>حجرين نرد = <b>36</b> نتيجة</span>
+      <span>·</span>
+      <span>احتمال مجموع 7 = <b>6/36</b></span>
+      <span>·</span>
+      <span>52 ورقة = <b>2,598,960</b> يد من 5</span>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="eh-sec" id="calc">
+  <div class="wrap">
+    <h2>الحاسبة</h2>
+    <p class="eh-lead">اختار الحالة، اكتب الأرقام، والنتيجة بتظهر وانت بتكتب مع القانون بالتعويض.</p>
+
+    <div class="eh-tabs" role="tablist" aria-label="حالات الحساب">
+      <button class="eh-tab" role="tab" data-mode="fact" aria-selected="true" type="button">مضروب n!</button>
+      <button class="eh-tab" role="tab" data-mode="ncr" aria-selected="false" type="button">توافيق nCr</button>
+      <button class="eh-tab" role="tab" data-mode="npr" aria-selected="false" type="button">تباديل nPr</button>
+      <button class="eh-tab" role="tab" data-mode="binom" aria-selected="false" type="button">نجاح في محاولات</button>
+      <button class="eh-tab" role="tab" data-mode="indep" aria-selected="false" type="button">حدثين مستقلين</button>
+      <button class="eh-tab" role="tab" data-mode="dice" aria-selected="false" type="button">مجموع نرد</button>
+    </div>
+
+    <div class="eh-grid">
+      <form class="eh-card" id="eh-form" novalidate>
+        <p class="eh-q" id="eh-q">كام مضروب 5؟ (5!)</p>
+        <div class="eh-fields">
+          <div class="eh-field" id="eh-f1">
+            <label for="eh-a" id="eh-la">الرقم n</label>
+            <input class="eh-in" id="eh-a" type="number" inputmode="numeric" step="1" placeholder="5">
+          </div>
+          <div class="eh-field hide" id="eh-f2">
+            <label for="eh-b" id="eh-lb">r (الاختيار)</label>
+            <input class="eh-in" id="eh-b" type="number" inputmode="numeric" step="1" placeholder="2">
+          </div>
+          <div class="eh-field hide" id="eh-f3">
+            <label for="eh-c" id="eh-lc">p (احتمال النجاح)</label>
+            <input class="eh-in" id="eh-c" type="number" inputmode="decimal" step="any" placeholder="0.4">
+          </div>
+        </div>
+        <div class="eh-btns">
+          <button class="eh-btn" type="submit">احسب</button>
+          <button class="eh-btn ghost" type="button" id="eh-clear">مسح</button>
+        </div>
+        <div class="eh-err" id="eh-err" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="eh-out" aria-live="polite">
+        <div class="cap" id="eh-cap">النتيجة</div>
+        <div class="eh-big" id="eh-res">—</div>
+        <div class="eh-sub" id="eh-sub">اكتب الأرقام وهتظهر النتيجة هنا.</div>
+        <div class="eh-bar"><i id="eh-fill"></i></div>
+        <div class="eh-barlab"><span>0</span><span id="eh-pct">—</span><span>1</span></div>
+        <ul class="eh-steps" id="eh-steps"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="eh-sec" id="dice">
+  <div class="wrap">
+    <h2>جدول النرد</h2>
+    <p class="eh-lead">36 نتيجة ممكنة لحجرين. دوس على أي خانة تعرف احتمال مجموعها، والنتيجة تنتقل للحاسبة فوق.</p>
+    <div class="eh-dicewrap">
+      <div class="eh-dice" id="eh-dice"></div>
+      <div class="eh-list" id="eh-list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="eh-sec" id="forms">
+  <div class="wrap">
+    <h2>القوانين</h2>
+    <p class="eh-lead">القوانين اللي الحاسبة بتستخدمها، مكتوبة زي ما بتتقري في الامتحان.</p>
+    <div class="eh-forms">
+      <div class="eh-form">
+        <h3>المضروب</h3>
+        <code>n! = n × (n−1) × … × 1</code>
+        <p>5! = 5 × 4 × 3 × 2 × 1 = 120، و0! = 1 بالتعريف.</p>
+      </div>
+      <div class="eh-form">
+        <h3>التوافيق والتباديل</h3>
+        <code>nCr = n! ÷ (r! × (n−r)!)</code>
+        <code>nPr = n! ÷ (n−r)!</code>
+        <p>التوافيق مش بتفرق في الترتيب، والتباديل بتفرق: 5C2 = 10 و5P2 = 20.</p>
+      </div>
+      <div class="eh-form">
+        <h3>احتمال النجاح في محاولات</h3>
+        <code>P(k) = nCk × p^k × (1−p)^(n−k)</code>
+        <p>3 نجاح من 5 بمعدل 0.4 = 10 × 0.064 × 0.36 = 0.2304.</p>
+      </div>
+      <div class="eh-form">
+        <h3>حدثين مستقلين</h3>
+        <code>P(A و B) = p₁ × p₂</code>
+        <code>P(A أو B) = 1 − (1−p₁)(1−p₂)</code>
+        <p>0.5 و0.3: مع بعض 0.15، وواحد منهم على الأقل 0.65.</p>
+      </div>
+      <div class="eh-form">
+        <h3>مجموع حجرين</h3>
+        <code>P(S) = عدد الطرق ÷ 36</code>
+        <p>مجموع 7 له 6 طرق = 6/36 ≈ 0.1667، ومجموع 2 له طريقة واحدة = 1/36.</p>
+      </div>
+      <div class="eh-form">
+        <h3>ملاحظة سريعة</h3>
+        <code>0 ≤ P ≤ 1</code>
+        <p>أي احتمال بيقع بين صفر وواحد. لو طلع أكبر من 1 يبقى في رقم غلط في المدخلات.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="eh-sec eh-faq" id="faq">
+  <div class="wrap">
+    <h2>أسئلة متكررة</h2>
+    <details><summary>إيه الفرق بين التوافيق والتباديل؟</summary><p>التوافيق بتختار من غير ما يهمك الترتيب (لجنة من 3 من 10)، والتباديل بيهمك الترتيب (مراكز أول وتاني وتالت). عشان كده التباديل دايمًا أكبر أو تساوي التوافيق.</p></details>
+    <details><summary>ليه 0! = 1؟</summary><p>لأن فيه طريقة واحدة إنك ترتّب صفر حاجة: إنك ما تعملش حاجة. وده كمان اللي بيخلّي قانون التوافيق يشتغل لما r = 0 أو r = n.</p></details>
+    <details><summary>احتمال مجموع 7 أعلى من غيره ليه؟</summary><p>لأنه ممكن يطلع بـ 6 طرق مختلفة (1+6، 2+5، 3+4، 4+3، 5+2، 6+1)، وأعلى من أي مجموع تاني. 2 و12 عندهم طريقة واحدة بس.</p></details>
+    <details><summary>يعني إيه حدثين مستقلين؟</summary><p>يعني وقوع واحد مش بيغيّر احتمال التاني، زي رمي عملة مرتين. لو في اعتماد بينهم، القانون ده مش ينفع وتحتاج احتمال شرطي.</p></details>
+    <details><summary>النتيجة بتتقرب؟</summary><p>الاحتمالات بتظهر بـ 6 خانات عشرية، والنسبة المئوية بخانتين. المضروب والتوافيق أعداد صحيحة بالظبط، من غير تقريب.</p></details>
+    <details><summary>البيانات بتتبعت فين؟</summary><p>ولا فين. الحساب كله في المتصفح، ومفيش رقم بيطلع من جهازك.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="eh-foot">
+  <div class="wrap">
+    <div class="name">Eng Amer Karim <span class="en">· AK125</span></div>
+    <div class="eh-links">
+      <a href="https://eng-amer-karim.vercel.app/" target="_blank" rel="noopener">الموقع الرئيسي</a>
+      <a href="https://cv-amer.vercel.app" target="_blank" rel="noopener">السيرة الذاتية</a>
+      <a href="https://github.com/amerkarimhm" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/@Elfolazy" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/amer_karim181" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = new Intl.NumberFormat("en-US");
+
+  /* ---------- math (exact for counts, float for probabilities) ---------- */
+  function fact(n){
+    if(!Number.isInteger(n) || n < 0) return null;
+    var r = 1n;
+    for(var i = 2n; i <= BigInt(n); i++) r *= i;
+    return r;
+  }
+  function nCr(n, r){
+    if(!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) return null;
+    var k = Math.min(r, n - r), res = 1n;
+    for(var i = 1; i <= k; i++){
+      res = res * BigInt(n - k + i) / BigInt(i);
+    }
+    return res;
+  }
+  function nPr(n, r){
+    if(!Number.isInteger(n) || !Number.isInteger(r) || n < 0 || r < 0 || r > n) return null;
+    var res = 1n;
+    for(var i = 0; i < r; i++) res *= BigInt(n - i);
+    return res;
+  }
+  function binom(n, k, p){
+    if(!Number.isInteger(n) || !Number.isInteger(k) || n < 1 || k < 0 || k > n) return null;
+    if(!(p >= 0 && p <= 1)) return null;
+    var c = nCr(n, k);
+    return Number(c) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+  }
+  function indep(p1, p2){
+    if(!(p1 >= 0 && p1 <= 1) || !(p2 >= 0 && p2 <= 1)) return null;
+    return {both: p1 * p2, atLeast: 1 - (1 - p1) * (1 - p2), neither: (1 - p1) * (1 - p2), exactlyOne: p1 * (1 - p2) + p2 * (1 - p1)};
+  }
+  var DICE = [0,0,1,2,3,4,5,6,5,4,3,2,1];   /* index = sum */
+  function dice(s){ if(!Number.isInteger(s) || s < 2 || s > 12) return null; return DICE[s] / 36; }
+
+  /* ---------- sound ---------- */
+  var sndOn = false, actx = null;
+  function tone(f, dur){
+    if(!sndOn) return;
+    try{
+      if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.13, actx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur + 0.02);
+    }catch(e){}
+  }
+  var snd = $("eh-snd");
+  snd.addEventListener("click", function(){
+    sndOn = !sndOn;
+    snd.setAttribute("aria-pressed", sndOn ? "true" : "false");
+    snd.textContent = sndOn ? "🔊 الصوت شغال" : "🔈 الصوت مقفول";
+    if(sndOn){ tone(560, 0.09); setTimeout(function(){ tone(840, 0.11); }, 100); }
+  });
+
+  /* ---------- modes ---------- */
+  var MODES = {
+    fact:   {q:"كام مضروب الرقم؟ (n!)", f:1, la:"الرقم n", cap:"المضروب", ph:["5"]},
+    ncr:    {q:"كام طريقة تختار r من n من غير ترتيب؟", f:2, la:"n (الكل)", lb:"r (الاختيار)", cap:"عدد التوافيق", ph:["5","2"]},
+    npr:    {q:"كام ترتيب لـ r من n؟", f:2, la:"n (الكل)", lb:"r (الاختيار)", cap:"عدد التباديل", ph:["5","2"]},
+    binom:  {q:"احتمال k نجاح من n محاولة؟", f:3, la:"n (المحاولات)", lb:"k (النجاحات)", lc:"p (احتمال النجاح)", cap:"الاحتمال", ph:["5","3","0.4"]},
+    indep:  {q:"احتمال حدثين مستقلين مع بعض؟", f:2, la:"p₁ (الأول)", lb:"p₂ (التاني)", cap:"الاحتمال", ph:["0.5","0.3"]},
+    dice:   {q:"احتمال مجموع معيّن بحجرين نرد؟", f:1, la:"المجموع (2 لـ 12)", cap:"الاحتمال", ph:["7"]}
+  };
+  var mode = "fact";
+
+  function setMode(m){
+    mode = m;
+    var cfg = MODES[m];
+    var tabs = document.querySelectorAll(".eh-tab");
+    for(var i = 0; i < tabs.length; i++){
+      tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-mode") === m ? "true" : "false");
+    }
+    $("eh-q").textContent = cfg.q;
+    $("eh-cap").textContent = cfg.cap;
+    $("eh-la").textContent = cfg.la;
+    $("eh-a").placeholder = cfg.ph[0];
+    $("eh-f2").classList.toggle("hide", cfg.f < 2);
+    $("eh-f3").classList.toggle("hide", cfg.f < 3);
+    if(cfg.f > 1){ $("eh-lb").textContent = cfg.lb; $("eh-b").placeholder = cfg.ph[1]; }
+    if(cfg.f > 2){ $("eh-lc").textContent = cfg.lc; $("eh-c").placeholder = cfg.ph[2]; }
+    $("eh-err").textContent = "";
+    var active = document.querySelector('.eh-tab[aria-selected="true"]');
+    var strip = active && active.parentNode;
+    if(strip && strip.scrollWidth > strip.clientWidth + 2){
+      strip.scrollLeft = Math.max(0, active.offsetLeft - 8);
+    }
+    run(true);
+  }
+
+  var state = {last:null};
+
+  function fmtInt(b){ return b.toLocaleString("en-US"); }
+  function dec(x){ return (Math.round(x * 1e6) / 1e6).toFixed(6); }
+  function pc(x){ return (Math.round(x * 10000) / 100).toFixed(2) + "%"; }
+  function m(s){ return '<span class="m">' + s + '</span>'; }
+  function step(h){ return "<li>" + h + "</li>"; }
+
+  function showProb(p){
+    $("eh-fill").style.width = (Math.max(0, Math.min(1, p)) * 100).toFixed(2) + "%";
+    $("eh-pct").textContent = pc(p);
+  }
+  function noProb(){ $("eh-fill").style.width = "0%"; $("eh-pct").textContent = "—"; }
+
+  function run(quiet){
+    var av = $("eh-a").value.trim();
+    var err = $("eh-err");
+    if(av === ""){ err.textContent = "اكتب الرقم الأول."; return null; }
+    var a = Number(av);
+    if(!isFinite(a)){ err.textContent = "الرقم مش مفهوم."; return null; }
+    err.textContent = "";
+    var steps = [], res = {ok:true, mode:mode, a:a};
+
+    if(mode === "fact"){
+      if(!Number.isInteger(a) || a < 0 || a > 170){ err.textContent = "المضروب بياخد عدد صحيح من 0 لـ 170."; return null; }
+      var f = fact(a);
+      res.value = f.toString();
+      $("eh-res").textContent = fmtInt(f);
+      $("eh-sub").textContent = a + "! = " + (a === 0 ? "1 بالتعريف" : "حاصل ضرب الأعداد من 1 لـ " + a);
+      steps.push(step("الحساب: " + m(a === 0 ? "0! = 1" : "1 × 2 × … × " + a + " = " + fmtInt(f))));
+      if(a >= 13) steps.push(step("عدد الخانات في الناتج: " + m(String(f.toString().length))));
+      noProb();
+    } else if(mode === "ncr" || mode === "npr"){
+      var bv = $("eh-b").value.trim();
+      if(bv === ""){ err.textContent = "اكتب r كمان."; return null; }
+      var b = Number(bv);
+      if(!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || b < 0){ err.textContent = "n و r لازم أعداد صحيحة موجبة."; return null; }
+      if(b > a){ err.textContent = "r لازم يكون أصغر من أو يساوي n."; return null; }
+      if(mode === "ncr"){
+        var c = nCr(a, b);
+        res.value = c.toString();
+        $("eh-res").textContent = fmtInt(c);
+        $("eh-sub").textContent = a + "C" + b + " = " + fmtInt(c) + " طريقة من غير ترتيب";
+        steps.push(step("القانون: " + m(a + "! ÷ (" + b + "! × " + (a - b) + "!)")));
+        steps.push(step("الناتج: " + m(fmtInt(c))));
+      } else {
+        var pv = nPr(a, b);
+        res.value = pv.toString();
+        $("eh-res").textContent = fmtInt(pv);
+        $("eh-sub").textContent = a + "P" + b + " = " + fmtInt(pv) + " ترتيب مختلف";
+        steps.push(step("القانون: " + m(a + "! ÷ " + (a - b) + "!")));
+        steps.push(step("الناتج: " + m(fmtInt(pv))));
+      }
+      if(b <= a && b > 0){
+        var diff = nPr(a, b) / nCr(a, b);
+        steps.push(step("التباديل ÷ التوافيق = " + m("r! = " + fmtInt(diff) + " (ترتيب نفس الاختيار)")));
+      }
+      noProb();
+    } else if(mode === "binom"){
+      var kv = $("eh-b").value.trim(), pvv = $("eh-c").value.trim();
+      if(kv === "" || pvv === ""){ err.textContent = "اكتب k و p كمان."; return null; }
+      var k = Number(kv), p = Number(pvv);
+      if(!Number.isInteger(a) || !Number.isInteger(k) || a < 1){ err.textContent = "n و k لازم أعداد صحيحة، و n أكبر من صفر."; return null; }
+      if(k < 0 || k > a){ err.textContent = "k لازم يكون بين 0 و n."; return null; }
+      if(!(p >= 0 && p <= 1)){ err.textContent = "p لازم يكون بين 0 و1."; return null; }
+      var pr = binom(a, k, p);
+      res.value = pr;
+      $("eh-res").textContent = dec(pr);
+      $("eh-sub").textContent = "احتمال " + k + " نجاح من " + a + " محاولة بمعدل " + p;
+      var cmb = nCr(a, k);
+      steps.push(step("التوافيق: " + m(a + "C" + k + " = " + fmtInt(cmb))));
+      steps.push(step("نضرب في p^k: " + m(fmtInt(cmb) + " × " + (Math.round(Math.pow(p, k) * 1e6) / 1e6) + " = " + (Math.round(Number(cmb) * Math.pow(p, k) * 1e6) / 1e6))));
+      steps.push(step("نضرب في (1−p)^(n−k): " + m("× " + (Math.round(Math.pow(1 - p, a - k) * 1e6) / 1e6) + " = " + dec(pr))));
+      showProb(pr);
+    } else if(mode === "indep"){
+      var bv2 = $("eh-b").value.trim();
+      if(bv2 === ""){ err.textContent = "اكتب p₂ كمان."; return null; }
+      var p2 = Number(bv2);
+      if(!(a >= 0 && a <= 1) || !(p2 >= 0 && p2 <= 1)){ err.textContent = "كل احتمال لازم يكون بين 0 و1."; return null; }
+      var r2 = indep(a, p2);
+      res.value = r2.both;
+      $("eh-res").textContent = dec(r2.both);
+      $("eh-sub").textContent = "احتمال الحدثين مع بعض = " + dec(r2.both) + " (" + pc(r2.both) + ")";
+      steps.push(step("مع بعض: " + m(pc(a) + " × " + pc(p2) + " = " + dec(r2.both))));
+      steps.push(step("واحد منهم على الأقل: " + m("1 − " + dec(r2.neither) + " = " + dec(r2.atLeast) + " (" + pc(r2.atLeast) + ")")));
+      steps.push(step("واحد بس: " + m(dec(r2.exactlyOne) + " (" + pc(r2.exactlyOne) + ")")));
+      steps.push(step("ولا واحد: " + m(dec(r2.neither) + " (" + pc(r2.neither) + ")")));
+      showProb(r2.both);
+    } else {
+      if(!Number.isInteger(a) || a < 2 || a > 12){ err.textContent = "المجموع من 2 لـ 12 بس."; return null; }
+      var ways = DICE[a], pr3 = dice(a);
+      res.value = pr3;
+      var frac = ways + "/36";
+      if(ways === 1) frac = "1/36"; else if(ways === 2) frac = "1/18"; else if(ways === 3) frac = "1/12"; else if(ways === 4) frac = "1/9"; else if(ways === 6) frac = "1/6";
+      $("eh-res").textContent = dec(pr3);
+      $("eh-sub").textContent = "مجموع " + a + " = " + (ways === 1 ? "طريقة واحدة" : (ways === 2 ? "طريقتين" : ways + " طرق")) + " من 36 = " + frac;
+      steps.push(step("عدد الطرق: " + m(String(ways) + " من 36")));
+      steps.push(step("الاحتمال: " + m(frac + " = " + dec(pr3))));
+      steps.push(step("النسبة المئوية: " + m(pc(pr3))));
+      showProb(pr3);
+      markDice(a);
+    }
+
+    state.last = res;
+    $("eh-steps").innerHTML = steps.join("");
+    if(!quiet) tone(720, 0.08);
+    return res;
+  }
+
+  /* ---------- wiring ---------- */
+  var tabs = document.querySelectorAll(".eh-tab");
+  for(var i = 0; i < tabs.length; i++){
+    tabs[i].addEventListener("click", function(){ tone(600, 0.07); setMode(this.getAttribute("data-mode")); });
+  }
+  $("eh-form").addEventListener("submit", function(e){ e.preventDefault(); run(false); });
+  $("eh-clear").addEventListener("click", function(){
+    $("eh-a").value = ""; $("eh-b").value = ""; $("eh-c").value = "";
+    $("eh-err").textContent = ""; $("eh-res").textContent = "—";
+    $("eh-sub").textContent = "اكتب الأرقام وهتظهر النتيجة هنا.";
+    $("eh-steps").innerHTML = ""; noProb(); state.last = null;
+    tone(440, 0.07);
+  });
+  ["eh-a", "eh-b", "eh-c"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if($("eh-a").value.trim() !== "") run(true);
+    });
+  });
+
+  /* ---------- dice table ---------- */
+  var diceBox = $("eh-dice"), listBox = $("eh-list");
+  var cells = [];
+  for(var d1 = 1; d1 <= 6; d1++){
+    for(var d2 = 1; d2 <= 6; d2++){
+      (function(s, i){
+        var c = document.createElement("button");
+        c.type = "button";
+        c.className = "eh-cell";
+        c.textContent = s;
+        c.setAttribute("data-sum", s);
+        c.setAttribute("aria-label", "مجموع " + s);
+        c.addEventListener("click", function(){
+          setMode("dice");
+          $("eh-a").value = s;
+          run(false);
+        });
+        diceBox.appendChild(c);
+        cells.push(c);
+      })(d1 + d2);
+    }
+  }
+  function markDice(s){
+    for(var i = 0; i < cells.length; i++){
+      cells[i].classList.toggle("hi", Number(cells[i].getAttribute("data-sum")) === s);
+    }
+  }
+  var rows = [];
+  for(var s = 2; s <= 12; s++){
+    var ways = DICE[s];
+    rows.push('<div class="eh-row"><b>' + s + '</b><span class="track"><i style="width:' + (ways / 6 * 100) + '%"></i></span><span class="pc">' + (ways + "/36 · " + pc(ways / 36)) + "</span></div>");
+  }
+  listBox.innerHTML = rows.join("");
+
+  /* ---------- hero mesh ---------- */
+  var mesh = $("eh-mesh");
+  var html = "";
+  for(var i = 0; i < 36; i++){
+    var s2 = ((i % 6) + 1) + (Math.floor(i / 6) + 1);
+    html += '<span style="animation-delay:' + (i * 0.06).toFixed(2) + 's">' + s2 + "</span>";
+  }
+  mesh.innerHTML = html;
+
+  /* ---------- hook ---------- */
+  window.__ehtemal = {
+    fact: fact, nCr: nCr, nPr: nPr, binom: binom, indep: indep, dice: dice,
+    version: "1.0",
+    setMode: setMode,
+    run: function(){ return run(true); },
+    get state(){ return state.last; }
+  };
+
+  setMode("fact");
+})();
+</script>
+</body>
+</html>
